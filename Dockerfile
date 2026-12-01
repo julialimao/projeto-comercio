@@ -10,9 +10,9 @@ RUN apt-get update && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 ENV MAVEN_HOME=/opt/maven
 ENV PATH=$MAVEN_HOME/bin:$PATH
-COPY projeto_comercio/projeto-comercio/pom.xml .
+COPY julia/projeto_comercio/projeto-comercio/pom.xml .
 RUN mvn dependency:go-offline -B || true
-COPY projeto_comercio/projeto-comercio/src ./src
+COPY julia/projeto_comercio/projeto-comercio/src ./src
 RUN mvn clean package -DskipTests
 FROM eclipse-temurin:25-jre
 WORKDIR /app
